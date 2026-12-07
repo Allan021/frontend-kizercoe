@@ -1,5 +1,5 @@
 {
- "generado": "2026-11-21T23:03:42.849Z",
+ "generado": "2026-12-07T19:12:35.144Z",
  "calendario": [
   {
    "fecha": "2026-10-14T18:30",
@@ -371,6 +371,15 @@
    "portada": "/redes/tarjeta-pos-foto.jpg"
   },
   {
+   "fecha": "2026-11-25T15:00",
+   "tipo": "reel",
+   "texto": "Tres días para sacar un presupuesto… y el cliente ya se fue con otro. 😩\n\nKaizer le enseña al ingeniero cómo lo hace la inteligencia artificial en minutos: sube el plano o las medidas, la IA calcula materiales y mano de obra, arma la cotización en PDF con su logo y se la manda al cliente por WhatsApp.\n\nAutomatizamos los procesos de tu negocio con IA: cotizaciones, presupuestos, reportes y más.\n\nEscribinos al WhatsApp 8809-1744 📲 y dale like a la página 👍\n\n🎵 Seguinos también en TikTok: tiktok.com/@kizercode\n\n#InteligenciaArtificial #Automatización #Constructora #Kizercode #Honduras",
+   "link": null,
+   "programado": true,
+   "archivo": "/redes/historia-ia-constructora.mp4",
+   "portada": "/redes/historia-ia-constructora.jpg"
+  },
+  {
    "fecha": "2026-11-25T18:30",
    "tipo": "foto",
    "texto": "+200 supermercados. Cero procesos en papel. ⚙️\n\nSweepstouch (EE. UU.) conecta supermercados con sus clientes por SMS, MMS y WhatsApp. Desde 2024 dirigimos su tecnología y pasamos TODO a sistema:\n\n📲 Kioscos para registrar clientes en tienda\n🧑‍💼 Módulos para promotoras y cajeras\n📊 Paneles en vivo por tienda\n🤖 Campañas automatizadas con IA\n\nSi tu negocio depende de que una persona se acuerde de hacer algo, no puede crecer.\n\nEscribí SISTEMA al WhatsApp 8809-1744.\n\nEl caso 👇\n\n🎵 Seguinos también en TikTok: tiktok.com/@kizercode",
@@ -387,6 +396,15 @@
    "programado": true,
    "archivo": "/redes/antes-whatsapp.mp4",
    "portada": "/redes/antes-whatsapp.jpg"
+  },
+  {
+   "fecha": "2026-11-26T18:00",
+   "tipo": "foto",
+   "texto": "¿Vendés al crédito o das fiado y pasás todo el día entre cuadernos? 📒\n\nProbá Kizer Cobros 7 días GRATIS, con todo incluido y sin tarjeta:\n\n✅ Clientes y cuotas desde el celular\n✅ Contratos listos para firmar\n✅ Recibos impresos al momento, con impresora de bolsillo\n✅ Recordatorios por WhatsApp\n✅ Asistente de IA: \"¿cuánto me debe…?\"\n\nKaizer te explica cada pantalla paso a paso. 🐾\n\nCreá tu cuenta en 2 minutos 👉 https://cobros.kizercode.com/registro\n\n¿Dudas? WhatsApp 8809-1744 📲 Y dale like a la página 👍\n\n🎵 Seguinos también en TikTok: tiktok.com/@kizercode\n\n#KizerCobros #VentasAlCrédito #Cobranza #Honduras #PruebaGratis",
+   "link": null,
+   "programado": true,
+   "archivo": "/redes/tarjeta-cobros-prueba.png",
+   "portada": "/redes/tarjeta-cobros-prueba.png"
   },
   {
    "fecha": "2026-11-26T18:30",
@@ -668,6 +686,15 @@
    "portada": "/redes/tarjeta-casos.jpg"
   },
   {
+   "fecha": "2026-12-15T18:30",
+   "tipo": "foto",
+   "texto": "¿Sin señal en la ruta y el cliente enfrente esperando? 📶\n\nCon Kizer Cobros el cobro no se detiene. Lo nuevo:\n\n✅ Refrendos de empeño sin señal: se guardan en el teléfono, sale el ticket impreso y se suben solos cuando vuelve el internet.\n✅ ¿Tenés tus empeños en un cuaderno? Los cargás con los meses de interés que ya pagaron, y la deuda y las fechas quedan al día.\n✅ ¿Tu cobrador olvidó la contraseña? Le das una nueva desde tu panel, en un toque, y se la mandás por WhatsApp.\n\nPara prestamistas, financieras y casas de empeño de Honduras 🇭🇳\n\nEscribinos al WhatsApp 8809-1744 📲\n\n👍 Dale like a la página para ver más soluciones para tu negocio.\n\n🎵 Seguinos también en TikTok: tiktok.com/@kizercode\n\n#KizerCobros #Préstamos #CasaDeEmpeño #Honduras",
+   "link": null,
+   "programado": true,
+   "archivo": "/redes/tarjeta-cobros-nuevo.jpg",
+   "portada": "/redes/tarjeta-cobros-nuevo.jpg"
+  },
+  {
    "fecha": "2026-12-16T18:30",
    "tipo": "reel",
    "texto": "Tus clientes tienen tu número.\n¿Tienen tu app? 📱\n\nApps para iOS y Android desde L 37,000, conectadas a tu sistema o tienda y publicadas en las tiendas.\n\n✅ Precio fijo por escrito\n✅ Demo cada semana\n✅ El código queda a tu nombre\n\nEscribí APP al WhatsApp 8809-1744.\n\n🎵 Seguinos también en TikTok: tiktok.com/@kizercode\n\n#AppsMóviles #Delivery #Honduras",
@@ -935,6 +962,15 @@
    "portada": "/redes/gancho-resto.jpg"
   },
   {
+   "nombre": "historia-ia-constructora.mp4",
+   "tipo": "video",
+   "fechas": [
+    "2026-11-25T15:00"
+   ],
+   "archivo": "/redes/historia-ia-constructora.mp4",
+   "portada": "/redes/historia-ia-constructora.jpg"
+  },
+  {
    "nombre": "historia-kizercode.mp4",
    "tipo": "video",
    "fechas": [
@@ -960,6 +996,13 @@
    ],
    "archivo": "/redes/kaizer-check.mp4",
    "portada": "/redes/kaizer-check.jpg"
+  },
+  {
+   "nombre": "kaizer-cobros-plataforma.mp4",
+   "tipo": "video",
+   "fechas": [],
+   "archivo": "/redes/kaizer-cobros-plataforma.mp4",
+   "portada": "/redes/kaizer-cobros-plataforma.jpg"
   },
   {
    "nombre": "kaizer-cobros.mp4",
@@ -1108,6 +1151,13 @@
    "portada": "/redes/tarjeta-bienvenida.jpg"
   },
   {
+   "nombre": "tarjeta-camaras.png",
+   "tipo": "foto",
+   "fechas": [],
+   "archivo": "/redes/tarjeta-camaras.png",
+   "portada": "/redes/tarjeta-camaras.png"
+  },
+  {
    "nombre": "tarjeta-casos.jpg",
    "tipo": "foto",
    "fechas": [
@@ -1133,6 +1183,24 @@
    ],
    "archivo": "/redes/tarjeta-cobros-debe.jpg",
    "portada": "/redes/tarjeta-cobros-debe.jpg"
+  },
+  {
+   "nombre": "tarjeta-cobros-nuevo.jpg",
+   "tipo": "foto",
+   "fechas": [
+    "2026-12-15T18:30"
+   ],
+   "archivo": "/redes/tarjeta-cobros-nuevo.jpg",
+   "portada": "/redes/tarjeta-cobros-nuevo.jpg"
+  },
+  {
+   "nombre": "tarjeta-cobros-prueba.png",
+   "tipo": "foto",
+   "fechas": [
+    "2026-11-26T18:00"
+   ],
+   "archivo": "/redes/tarjeta-cobros-prueba.png",
+   "portada": "/redes/tarjeta-cobros-prueba.png"
   },
   {
    "nombre": "tarjeta-excel.jpg",
