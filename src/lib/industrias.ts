@@ -52,7 +52,7 @@ export const industrias: Industria[] = [
         'KizerPOS was born for this: batch inventory with expiry alerts, a point of sale that works even when the internet drops, and a cash close that balances itself. Sign up and start — and if your pharmacy needs something specific, we build it on the same system.',
       ],
     },
-    producto: { nombre: 'KizerPOS', url: 'https://pos.kizercode.com/', dEs: 'Inventario y punto de venta con IA, funciona sin internet.', dEn: 'Inventory and POS with AI, works offline.' },
+    producto: { nombre: 'KizerPOS', url: 'https://pos.kizercode.com/sistema-para-farmacias', dEs: 'Inventario y punto de venta con IA, funciona sin internet.', dEn: 'Inventory and POS with AI, works offline.' },
     dolores: [
       { tEs: 'Vencimientos bajo control', tEn: 'Expiry under control', dEs: 'Alertas por lote antes de que el producto sea pérdida.', dEn: 'Batch alerts before the product becomes a loss.' },
       { tEs: 'Venta rápida en mostrador', tEn: 'Fast counter sales', dEs: 'Lector de código de barras y búsqueda al instante.', dEn: 'Barcode scanner and instant search.' },
@@ -87,7 +87,7 @@ export const industrias: Industria[] = [
         'KizerPOS handles units and measures, customer credit with statements, and real stock per warehouse. And if your operation has its quirks — job-site delivery, big quotes — we customize on the same base.',
       ],
     },
-    producto: { nombre: 'KizerPOS', url: 'https://pos.kizercode.com/', dEs: 'Inventario y punto de venta con IA, funciona sin internet.', dEn: 'Inventory and POS with AI, works offline.' },
+    producto: { nombre: 'KizerPOS', url: 'https://pos.kizercode.com/sistema-para-ferreterias', dEs: 'Inventario y punto de venta con IA, funciona sin internet.', dEn: 'Inventory and POS with AI, works offline.' },
     dolores: [
       { tEs: 'Unidades y medidas', tEn: 'Units and measures', dEs: 'Por unidad, por libra, por vara: cada producto como se vende.', dEn: 'By unit, pound or yard: each product as it sells.' },
       { tEs: 'Crédito a clientes', tEn: 'Customer credit', dEs: 'Quién debe, desde cuándo y su estado de cuenta imprimible.', dEn: 'Who owes, since when, with a printable statement.' },
@@ -122,7 +122,7 @@ export const industrias: Industria[] = [
         'KizerPOS tracks size and color variants with live stock, and if you want to sell online, the store shares the same inventory as the shop: sold in one, discounted in the other. All with cash close and reports of what moves and what does not.',
       ],
     },
-    producto: { nombre: 'KizerPOS', url: 'https://pos.kizercode.com/', dEs: 'Inventario y punto de venta con IA, funciona sin internet.', dEn: 'Inventory and POS with AI, works offline.' },
+    producto: { nombre: 'KizerPOS', url: 'https://pos.kizercode.com/sistema-para-tiendas-de-ropa', dEs: 'Inventario y punto de venta con IA, funciona sin internet.', dEn: 'Inventory and POS with AI, works offline.' },
     dolores: [
       { tEs: 'Variantes sin enredo', tEn: 'Variants without mess', dEs: 'Talla y color con existencias exactas de cada combinación.', dEn: 'Size and color with exact stock per combination.' },
       { tEs: 'Local + línea, un inventario', tEn: 'Store + online, one inventory', dEs: 'La tienda en línea descuenta del mismo inventario del local.', dEn: 'The online store discounts from the same shop inventory.' },
@@ -192,7 +192,7 @@ export const industrias: Industria[] = [
         'Kizer Cobros tracks every loan with its installments, interest and due dates, tells you each morning who to collect from today, and sends WhatsApp reminders on its own. Every payment is logged with its receipt — the whole portfolio, auditable, in one place.',
       ],
     },
-    producto: { nombre: 'Kizer Cobros', url: 'https://cobros.kizercode.com/', dEs: 'Cartera, cuotas, vencimientos y quién debe qué hoy.', dEn: 'Portfolio, installments, due dates and who owes what today.' },
+    producto: { nombre: 'Kizer Cobros', url: 'https://cobros.kizercode.com/sistema-de-prestamos', dEs: 'Cartera, cuotas, vencimientos y quién debe qué hoy.', dEn: 'Portfolio, installments, due dates and who owes what today.' },
     dolores: [
       { tEs: 'Cobros del día', tEn: "Today's collections", dEs: 'Cada mañana, la lista de a quién tocarle la puerta.', dEn: 'Every morning, the list of doors to knock on.' },
       { tEs: 'Recordatorios automáticos', tEn: 'Automatic reminders', dEs: 'WhatsApp al cliente antes del vencimiento, sin que lo mandés vos.', dEn: 'WhatsApp to the client before the due date, without you sending it.' },
