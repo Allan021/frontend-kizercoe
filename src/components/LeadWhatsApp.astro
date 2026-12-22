@@ -161,7 +161,8 @@ import { Icon } from 'astro-icon/components';
 
     document.addEventListener('click', (e) => {
       const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href]');
-      if (!a || e.defaultPrevented) return;
+      // data-sin-lead: zonas donde el que escribe ya es cliente (/soporte).
+      if (!a || e.defaultPrevented || a.closest('[data-sin-lead]')) return;
 
       let url: URL;
       try {

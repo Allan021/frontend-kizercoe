@@ -1,0 +1,287 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+import IdiomaPorUrl from '@/components/IdiomaPorUrl.astro';
+import IconoWhatsApp from '@/components/IconoWhatsApp.astro';
+import { Icon } from 'astro-icon/components';
+import { productos } from '@/lib/productos';
+
+/**
+ * Soporte: para el que YA es cliente y algo no le funciona. Por eso el <main>
+ * lleva data-sin-lead (el diálogo de nombre y correo de LeadWhatsApp no se
+ * mete: no es un lead, es alguien con la caja parada) y no hay botón flotante
+ * de WhatsApp con el mensaje de ventas.
+ * /en/support/ renderiza esta misma página (src/pages/en/support.astro).
+ */
+const en = Astro.url.pathname.startsWith('/en/');
+const SITIO = 'https://www.kizercode.com';
+const MAPA = 'https://www.google.com/maps/search/?api=1&query=15.3874749,-87.7996886';
+const wa = (de?: string) =>
+  `https://wa.me/50488091744?text=${encodeURIComponent(
+    en ? `Hi! I need support${de ? ` with ${de}` : ''}.` : `Hola! Necesito soporte${de ? ` con ${de}` : ''}.`,
+  )}`;
+
+const hechos = [
+  { es: 'Lun–Sáb · 7:00 a.m.–6:00 p.m.', en: 'Mon–Sat · 7:00 a.m.–6:00 p.m.', icono: 'lucide:clock' },
+  { es: 'WhatsApp, llamada o correo', en: 'WhatsApp, phone or email', icono: 'lucide:message-circle' },
+  { es: 'Te atiende el equipo que lo construyó', en: 'Answered by the team that built it', icono: 'lucide:wrench' },
+];
+
+// Nombre, ícono y enlace salen de productos.ts: si un producto cambia de URL, cambia acá solo.
+const ayudaDe: Record<string, { es: string; en: string }> = {
+  kizerpos: { es: 'Caja, inventario, facturación con CAI, sincronización y la app del celular.', en: 'Register, inventory, CAI invoicing, sync and the phone app.' },
+  kizerresto: { es: 'Mesas, comandas a cocina, cuenta dividida y corte de caja.', en: 'Tables, kitchen tickets, split bills and cash close.' },
+  'kizer-cobros': { es: 'Préstamos, cuotas, pagos, recibos y vencimientos.', en: 'Loans, installments, payments, receipts and due dates.' },
+  'kizer-check': { es: 'Kiosko de huella, planilla y reportes de asistencia.', en: 'Fingerprint kiosk, payroll and attendance reports.' },
+};
+const temas = [
+  ...Object.keys(ayudaDe).flatMap((slug) => {
+    const p = productos.find((x) => x.slug === slug);
+    return p ? [{ nombre: p.nombre, nombreEn: p.nombre, icono: p.icon, url: p.url, ...ayudaDe[slug] }] : [];
+  }),
+  { nombre: 'Página web, tienda o sistema a la medida', nombreEn: 'Website, store or custom system', icono: 'lucide:code-xml', url: '', es: 'Lo que te construimos: fallas, cambios, accesos y dudas de uso.', en: 'What we built for you: bugs, changes, access and how-to questions.' },
+  { nombre: 'Taller y cámaras', nombreEn: 'Repair shop and cameras', icono: 'lucide:cctv', url: '', es: 'Equipos que reparamos en el taller y cámaras que instalamos.', en: 'Devices we repaired at the shop and cameras we installed.' },
+];
+
+const mandanos = [
+  { es: 'Qué usás y cómo se llama tu negocio', en: 'What you use and your business name', des: 'El producto o proyecto, y el nombre con el que estás registrado.', den: 'The product or project, and the name you are registered under.', icono: 'lucide:store' },
+  { es: 'Qué estabas haciendo', en: 'What you were doing', des: 'Cobrando, cerrando caja, entrando a tu cuenta: el paso exacto donde falló.', den: 'Ringing up a sale, closing the register, signing in: the exact step where it failed.', icono: 'lucide:mouse-pointer-click' },
+  { es: 'Una foto o captura', en: 'A photo or screenshot', des: 'Del mensaje de error o de la pantalla. Con el celular alcanza.', den: 'Of the error message or the screen. A phone photo is enough.', icono: 'lucide:camera' },
+  { es: 'Desde cuándo y en qué equipo', en: 'Since when and on which device', des: 'Si pasa en la caja, en el celular o en todos, y si empezó hoy.', den: 'Whether it happens on the register, the phone or everywhere, and if it started today.', icono: 'lucide:monitor-smartphone' },
+];
+
+const faq = [
+  {
+    qEs: '¿En qué horario dan soporte?', qEn: 'What are your support hours?',
+    aEs: 'De lunes a sábado, de 7:00 a.m. a 6:00 p.m., hora de Honduras. Fuera de ese horario dejanos el mensaje por WhatsApp o correo y lo atendemos al abrir.',
+    aEn: 'Monday to Saturday, 7:00 a.m. to 6:00 p.m., Honduras time (Central). Outside those hours leave us a message on WhatsApp or email and we pick it up when we open.',
+  },
+  {
+    qEs: '¿El soporte tiene costo?', qEn: 'Does support cost anything?',
+    aEs: 'Preguntar no cuesta nada. Las fallas de nuestros productos (KizerPOS, KizerResto, Kizer Cobros y Kizer Check) las corregimos nosotros. En proyectos a la medida, la garantía de 30 días cubre las fallas de lo entregado; los cambios nuevos o el soporte continuo se cotizan aparte o con un plan mensual, y te decimos el precio antes de hacer nada.',
+    aEn: 'Asking is free. Bugs in our own products (KizerPOS, KizerResto, Kizer Cobros and Kizer Check) are on us to fix. On custom projects, the 30-day warranty covers defects in what we delivered; new changes or ongoing support are quoted separately or with a monthly plan, and we tell you the price before doing anything.',
+  },
+  {
+    qEs: 'Olvidé mi contraseña, ¿qué hago?', qEn: 'I forgot my password. What do I do?',
+    aEs: 'En la pantalla de entrada de KizerPOS y de Kizer Cobros hay un enlace para recuperarla: te llega un correo para poner una nueva. Si el correo no llega o usás otro producto, escribinos y te devolvemos el acceso.',
+    aEn: 'The sign-in screen of KizerPOS and Kizer Cobros has a link to recover it: you get an email to set a new one. If the email does not arrive or you use another product, message us and we restore your access.',
+  },
+  {
+    qEs: 'Se fue el internet, ¿pierdo mis ventas?', qEn: 'The internet went down. Do I lose my sales?',
+    aEs: 'No. KizerPOS y KizerResto siguen vendiendo sin internet: todo queda guardado en el equipo y se sincroniza cuando vuelve la conexión. Si ya volvió y no sincroniza, escribinos antes de reinstalar nada.',
+    aEn: 'No. KizerPOS and KizerResto keep selling offline: everything is saved on the device and syncs when the connection returns. If it is back and still not syncing, message us before reinstalling anything.',
+  },
+  {
+    qEs: '¿Me pueden ayudar a distancia?', qEn: 'Can you help me remotely?',
+    aEs: 'Sí. El software lo atendemos a distancia, en todo Honduras y afuera. Las reparaciones se hacen en el taller de Plaza Bendeck, en El Progreso, y las cámaras las atendemos en El Progreso y el valle de Sula.',
+    aEn: 'Yes. Software is supported remotely, across Honduras and abroad. Repairs are done at our shop in Plaza Bendeck, El Progreso, and cameras are serviced in El Progreso and the Sula valley.',
+  },
+  {
+    qEs: '¿Cómo pido que borren mi cuenta o mis datos?', qEn: 'How do I ask you to delete my account or my data?',
+    aEs: 'Escribí a hello@kizercode.com desde el correo de tu cuenta y decinos qué producto usás. Respondemos en un máximo de 15 días hábiles. El detalle está en el aviso de privacidad.',
+    aEn: 'Write to hello@kizercode.com from your account email and tell us which product you use. We reply within 15 business days. The details are in the privacy policy.',
+  },
+];
+
+const url = `${SITIO}${en ? '/en/support/' : '/soporte/'}`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#pagina`,
+      url,
+      name: en ? 'Support — Kizercode' : 'Soporte — Kizercode',
+      inLanguage: en ? 'en' : 'es',
+      about: { '@id': `${SITIO}/#business` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      inLanguage: en ? 'en' : 'es',
+      mainEntity: faq.map((p) => ({
+        '@type': 'Question',
+        name: en ? p.qEn : p.qEs,
+        acceptedAnswer: { '@type': 'Answer', text: en ? p.aEn : p.aEs },
+      })),
+    },
+  ],
+};
+---
+<Layout
+  title={en ? 'Support — Help with KizerPOS, Kizer Cobros and Your System | Kizercode' : 'Soporte — Ayuda con KizerPOS, Kizer Cobros y tu sistema | Kizercode'}
+  description={en
+    ? 'Kizercode support: help with KizerPOS, KizerResto, Kizer Cobros, Kizer Check and custom projects. WhatsApp +504 8809-1744, Monday to Saturday, 7 a.m. to 6 p.m.'
+    : 'Soporte de Kizercode: ayuda con KizerPOS, KizerResto, Kizer Cobros, Kizer Check y proyectos a la medida. WhatsApp +504 8809-1744, lunes a sábado de 7 a.m. a 6 p.m.'}
+  locale={en ? 'en_US' : undefined}
+  forzarLang={en ? 'en' : 'es'}
+  urlEs="/soporte/"
+  urlEn="/en/support/"
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
+  <Nav />
+  <IdiomaPorUrl otra={en ? '/soporte/' : '/en/support/'} />
+  <main id="contenido" data-sin-lead>
+    <!-- Encabezado: a quién le escribís y cuándo -->
+    <section class="relative overflow-hidden" style="background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%)">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0" style="background-image: linear-gradient(color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 100%)"></div>
+      <div class="relative mx-auto flex max-w-[800px] flex-col items-center gap-4 px-4 pb-12 pt-12 text-center sm:px-6 sm:pt-16">
+        <p class="kz-eyebrow"><span class="en">Support</span><span class="es">Soporte</span></p>
+        <h1 class="font-bold" style="font-size: clamp(30px, 4.6vw, 54px); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance">
+          <span class="en">Something not working? We sort it out with you.</span>
+          <span class="es">¿Algo no te funciona? Lo resolvemos con vos.</span>
+        </h1>
+        <p class="max-w-[600px] text-base leading-relaxed sm:text-lg" style="color: var(--ink2); text-wrap: pretty">
+          <span class="en">Message us on WhatsApp and you talk to the same team that built your system. No tickets, no queue numbers.</span>
+          <span class="es">Escribinos por WhatsApp y hablás con el mismo equipo que construyó tu sistema. Sin tickets ni números de espera.</span>
+        </p>
+        <div class="mt-1 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+          <a href={wa()} target="_blank" rel="noopener noreferrer" class="kz-btn kz-btn-primario">
+            <IconoWhatsApp size={20} class="block" />
+            <span class="en">Get support on WhatsApp</span><span class="es">Pedir soporte por WhatsApp</span>
+          </a>
+          <a href="tel:+50488091744" class="kz-btn kz-btn-secundario" style="background: var(--bg)">
+            <Icon name="lucide:phone" class="h-4 w-4" aria-hidden="true" />
+            +504 8809-1744
+          </a>
+        </div>
+        <ul class="mt-2 flex list-none flex-wrap justify-center gap-2">
+          {hechos.map((c) => (
+            <li class="kz-badge" style="font-size: 13px; padding: 7px 12px">
+              <Icon name={c.icono} class="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span class="en">{c.en}</span><span class="es">{c.es}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Con qué: cada tarjeta abre WhatsApp diciendo ya de qué es -->
+    <section class="mx-auto w-full max-w-[1200px] px-4 pb-16 sm:px-6" aria-labelledby="temas-titulo">
+      <div class="mb-8 flex max-w-[640px] flex-col gap-3">
+        <p class="kz-eyebrow"><span class="en">Pick yours</span><span class="es">Elegí el tuyo</span></p>
+        <h2 id="temas-titulo" class="kz-h2">
+          <span class="en">What do you need help with?</span>
+          <span class="es">¿Con qué necesitás ayuda?</span>
+        </h2>
+      </div>
+      <ul class="grid list-none gap-3" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr))">
+        {temas.map((t) => (
+          <li class="kz-card flex flex-col gap-4 p-5">
+            <div class="flex items-start gap-3">
+              <span class="kz-sop-icono"><Icon name={t.icono} class="h-5 w-5" aria-hidden="true" /></span>
+              <div class="flex min-w-0 flex-col gap-1">
+                <h3 class="text-[17px] font-bold leading-snug"><span class="en">{t.nombreEn}</span><span class="es">{t.nombre}</span></h3>
+                <p class="text-sm leading-relaxed" style="color: var(--ink2); text-wrap: pretty"><span class="en">{t.en}</span><span class="es">{t.es}</span></p>
+              </div>
+            </div>
+            <div class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2">
+              <a href={wa(en ? t.nombreEn : t.nombre)} target="_blank" rel="noopener noreferrer" class="kz-btn kz-btn-secundario" style="min-height: 44px; padding: 10px 16px; font-size: 14px">
+                <IconoWhatsApp size={16} class="block" />
+                <span class="en">Ask for help</span><span class="es">Pedir ayuda</span>
+              </a>
+              {t.url && (
+                <a href={t.url} target="_blank" rel="noopener noreferrer" class="kz-sop-link inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold">
+                  <span class="en">Open {t.nombre}</span><span class="es">Entrar a {t.nombre}</span>
+                  <Icon name="lucide:arrow-up-right" class="h-4 w-4" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Qué mandar: con esto se resuelve en el primer mensaje -->
+    <section class="border-y" style="background: var(--bg2); border-color: var(--line)" aria-labelledby="mandanos-titulo">
+      <div class="mx-auto flex max-w-[1200px] flex-col gap-8 px-4 py-14 sm:px-6 sm:py-16">
+        <div class="flex max-w-[640px] flex-col gap-3">
+          <p class="kz-eyebrow"><span class="en">To fix it faster</span><span class="es">Para resolverlo más rápido</span></p>
+          <h2 id="mandanos-titulo" class="kz-h2">
+            <span class="en">Send us these four things in your first message.</span>
+            <span class="es">Mandanos estas cuatro cosas en el primer mensaje.</span>
+          </h2>
+        </div>
+        <ol class="grid list-none gap-3" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr))">
+          {mandanos.map((p, i) => (
+            <li class="flex flex-col gap-3 rounded-[18px] border p-5" style="background: var(--bg); border-color: var(--line)">
+              <div class="flex items-center justify-between">
+                <span class="flex h-8 w-8 items-center justify-center rounded-full text-[13px] font-bold text-white" style="background: var(--green-btn)">{i + 1}</span>
+                <Icon name={p.icono} class="h-5 w-5" style="color: var(--green2)" aria-hidden="true" />
+              </div>
+              <strong class="text-base font-semibold"><span class="en">{p.en}</span><span class="es">{p.es}</span></strong>
+              <span class="text-sm leading-relaxed" style="color: var(--ink2); text-wrap: pretty"><span class="en">{p.den}</span><span class="es">{p.des}</span></span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Preguntas + los otros canales -->
+    <section aria-labelledby="faq-soporte">
+      <div class="mx-auto grid max-w-[1200px] gap-8 px-4 py-14 sm:px-6 sm:py-16 lg:gap-12" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr))">
+        <div class="flex flex-col gap-5">
+          <div class="flex flex-col gap-2.5">
+            <p class="kz-eyebrow"><span class="en">FAQ</span><span class="es">Preguntas frecuentes</span></p>
+            <h2 id="faq-soporte" class="kz-h2">
+              <span class="en">The usual ones, already answered.</span>
+              <span class="es">Las de siempre, ya resueltas.</span>
+            </h2>
+          </div>
+          <ul class="flex list-none flex-col gap-3 text-[15px]" style="color: var(--ink2)">
+            <li>
+              <a href="mailto:hello@kizercode.com" class="kz-sop-link inline-flex min-h-[44px] items-center gap-2.5 font-semibold">
+                <Icon name="lucide:mail" class="h-5 w-5 shrink-0" aria-hidden="true" />hello@kizercode.com
+              </a>
+            </li>
+            <li>
+              <a href={MAPA} target="_blank" rel="noopener noreferrer" class="kz-sop-link inline-flex min-h-[44px] items-center gap-2.5 font-semibold">
+                <Icon name="lucide:map-pin" class="h-5 w-5 shrink-0" aria-hidden="true" />Plaza Bendeck, El Progreso, Yoro
+              </a>
+            </li>
+            <li>
+              <a href={en ? '/en/privacy/' : '/privacidad/'} class="kz-sop-link inline-flex min-h-[44px] items-center gap-2.5 font-semibold">
+                <Icon name="lucide:shield-check" class="h-5 w-5 shrink-0" aria-hidden="true" /><span class="en">Privacy policy</span><span class="es">Aviso de privacidad</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="flex flex-col">
+          {faq.map((p) => (
+            <details class="kz-faq border-b" style="border-color: var(--line)">
+              <summary class="flex min-h-[48px] cursor-pointer items-center justify-between gap-4 py-4 text-base font-semibold">
+                <span><span class="en">{p.qEn}</span><span class="es">{p.qEs}</span></span>
+                <span class="kz-faq-signo shrink-0" aria-hidden="true">+</span>
+              </summary>
+              <p class="pb-5 text-[15px] leading-relaxed" style="color: var(--ink2); text-wrap: pretty">
+                <span class="en">{p.aEn}</span><span class="es">{p.aEs}</span>
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .kz-sop-icono {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--green-soft);
+    color: var(--green2);
+  }
+  .kz-sop-link { color: var(--ink); transition: color 0.2s ease; }
+  .kz-sop-link:hover { color: var(--green2); }
+  .kz-faq summary { list-style: none; }
+  .kz-faq summary::-webkit-details-marker { display: none; }
+  .kz-faq-signo { font-size: 20px; line-height: 1; color: var(--green); transition: transform 0.2s ease; }
+  .kz-faq[open] .kz-faq-signo { transform: rotate(45deg); }
+</style>

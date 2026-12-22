@@ -25,6 +25,7 @@ export const GET: APIRoute = async () => {
     '- Horario: lunes a sábado, 7:00 a.m. a 6:00 p.m.',
     '- WhatsApp y teléfono: +504 8809-1744',
     '- Correo: hello@kizercode.com',
+    `- Soporte para clientes: ${SITIO}/soporte/`,
     '- Software y marketing: para todo Honduras y el extranjero, de forma remota. Cámaras: El Progreso y el valle de Sula. Reparaciones: en el local.',
     '- Precios en lempiras (L) y dólares (USD); los indicados son precios "desde", pago único.',
     '',
