@@ -27,7 +27,7 @@ interface Props {
 const { gaId } = Astro.props;
 // Mapas de calor y grabaciones (Microsoft Clarity). El ID sale de clarity.microsoft.com →
 // Configuración → Información general; mientras esté vacío no se carga nada.
-const CLARITY_ID = '';
+const CLARITY_ID = 'zxrgyktryx';
 ---
 
 <script is:inline define:vars={{ GA_ID: gaId, CLARITY_ID }}>
@@ -35,6 +35,13 @@ const CLARITY_ID = '';
   // lo más pesado que bajaba el celular. Se carga cuando la página ya se ve
   // (después de 'load' y en un rato libre) o al primer toque, lo que pase
   // antes. Los eventos se encolan en dataLayer desde ya: no se pierde ninguno.
+  // La cola de Clarity existe desde ya, igual que dataLayer: lo que pase antes de
+  // que baje su librería queda guardado. "producto" deja filtrar las grabaciones
+  // por sitio, porque los cuatro (este, KizerPOS, Cobros y Check) comparten proyecto.
+  if (CLARITY_ID) {
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    window.clarity('set', 'producto', 'Kizercode');
+  }
   (function () {
     var cargado = false;
     function cargar() {
@@ -45,7 +52,6 @@ const CLARITY_ID = '';
       s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
       document.head.appendChild(s);
       if (CLARITY_ID) {
-        window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
         var c = document.createElement('script');
         c.async = true;
         c.src = 'https://www.clarity.ms/tag/' + CLARITY_ID;
@@ -81,7 +87,11 @@ const CLARITY_ID = '';
   gtag('config', GA_ID, { anonymize_ip: true, content_group: grupo });
   gtag('set', 'user_properties', { idioma: idioma });
 
-  function evento(nombre, params) { gtag('event', nombre, params || {}); }
+  function evento(nombre, params) {
+    gtag('event', nombre, params || {});
+    // El mismo evento en Clarity: sirve para buscar las grabaciones donde pasó.
+    if (window.clarity) window.clarity('event', nombre);
+  }
   // innerText y no textContent: el sitio tiene los dos idiomas en el DOM y
   // solo interesa el que el visitante está viendo.
   function visible(el) { return ((el && el.innerText) || '').replace(/\s+/g, ' ').trim().slice(0, 100); }
