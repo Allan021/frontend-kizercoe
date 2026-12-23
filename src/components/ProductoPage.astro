@@ -154,7 +154,12 @@ const jsonLd = {
             <p class="text-[17px] leading-relaxed" style="color: var(--ink2); text-wrap: pretty">{t}</p>
           ))}
           <div class="flex flex-wrap gap-3">
-            <a href={waDemo} target="_blank" rel="noopener noreferrer" class="kz-btn kz-btn-primario" style="padding: 15px 26px; font-size: 16px">
+            {p.registro && (
+              <a href={p.registro.url} data-servicio={p.nombre} class="kz-btn kz-btn-primario" style="padding: 15px 26px; font-size: 16px">
+                {es ? p.registro.es : p.registro.en} <Icon name="lucide:arrow-right" class="inline h-4 w-4 align-[-2px]" aria-hidden="true" />
+              </a>
+            )}
+            <a href={waDemo} target="_blank" rel="noopener noreferrer" class:list={['kz-btn', p.registro ? 'kz-btn-secundario' : 'kz-btn-primario']} style="padding: 15px 26px; font-size: 16px">
               <IconoWhatsApp size={18} class="block" />
               {es ? 'Pedir una demo' : 'Ask for a demo'}
             </a>

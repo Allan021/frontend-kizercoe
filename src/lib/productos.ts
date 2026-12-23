@@ -12,6 +12,8 @@ export type Producto = {
   url: string;
   /** Demo abierta para mirar sin cuenta, si el producto tiene una. */
   demo?: string;
+  /** Donde la persona crea su cuenta sola, sin esperar a que le contesten. Si existe, es el botón principal. */
+  registro?: { url: string; es: string; en: string };
   tagEs: string;
   tagEn: string;
   taglineEs: string;
@@ -81,6 +83,7 @@ export const productos: Producto[] = [
     icon: 'lucide:store',
     url: 'https://pos.kizercode.com/',
     demo: 'https://pos.kizercode.com/demo',
+    registro: { url: 'https://pos.kizercode.com/registro', es: 'Crear cuenta gratis', en: 'Create a free account' },
     tagEs: 'Tiendas',
     tagEn: 'Retail',
     taglineEs: 'El punto de venta que no se cae cuando se va el internet.',
@@ -117,6 +120,7 @@ export const productos: Producto[] = [
     icon: 'lucide:utensils',
     url: 'https://pos.kizercode.com/resto',
     demo: 'https://pos.kizercode.com/demo',
+    registro: { url: 'https://pos.kizercode.com/registro?tipo=restaurante', es: 'Crear cuenta gratis', en: 'Create a free account' },
     tagEs: 'Restaurantes',
     tagEn: 'Restaurants',
     taglineEs: 'El programa que entiende cómo trabaja tu comedor.',
@@ -153,6 +157,8 @@ export const productos: Producto[] = [
     nombre: 'Kizer Cobros',
     icon: 'lucide:hand-coins',
     url: 'https://cobros.kizercode.com/',
+    demo: 'https://cobros.kizercode.com/demo',
+    registro: { url: 'https://cobros.kizercode.com/registro', es: 'Probar 7 días gratis', en: 'Try it free for 7 days' },
     tagEs: 'Crédito y cobros',
     tagEn: 'Credit and collections',
     taglineEs: 'Todo lo que te deben, en un solo lugar.',

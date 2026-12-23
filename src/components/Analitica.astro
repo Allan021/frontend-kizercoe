@@ -25,9 +25,12 @@ interface Props {
   gaId: string;
 }
 const { gaId } = Astro.props;
+// Mapas de calor y grabaciones (Microsoft Clarity). El ID sale de clarity.microsoft.com →
+// Configuración → Información general; mientras esté vacío no se carga nada.
+const CLARITY_ID = '';
 ---
 
-<script is:inline define:vars={{ GA_ID: gaId }}>
+<script is:inline define:vars={{ GA_ID: gaId, CLARITY_ID }}>
   // gtag.js pesa 176 KB y en 4G le peleaba el ancho de banda a la página: era
   // lo más pesado que bajaba el celular. Se carga cuando la página ya se ve
   // (después de 'load' y en un rato libre) o al primer toque, lo que pase
@@ -41,6 +44,13 @@ const { gaId } = Astro.props;
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
       document.head.appendChild(s);
+      if (CLARITY_ID) {
+        window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+        var c = document.createElement('script');
+        c.async = true;
+        c.src = 'https://www.clarity.ms/tag/' + CLARITY_ID;
+        document.head.appendChild(c);
+      }
     }
     ['pointerdown', 'keydown', 'scroll'].forEach(function (ev) {
       addEventListener(ev, cargar, { once: true, passive: true });
