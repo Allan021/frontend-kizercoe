@@ -13,8 +13,8 @@ import IconoWhatsApp from '@/components/IconoWhatsApp.astro';
  * y se borra al cerrar la pestaña.
  */
 const WA = `https://wa.me/50488091744?text=${encodeURIComponent('Hola! Estaba hablando con Kaizer en el sitio y quiero seguir por aquí.')}`;
-// Kaizer vectorizado a partir de su foto: máscara oscura, cejas claras, cabeza ladeada y la lengua afuera.
-const PERRO = `<svg viewBox="7 1 50 63" aria-hidden="true"><g transform="rotate(-9 32 36) translate(0 -1)"><path d="M17 31C12 21 13 8 18 2c7 6 11 13 13 21z" fill="#5a3d2b"/><path d="M47 31c5-10 4-23-1-29-7 6-11 13-13 21z" fill="#5a3d2b"/><path d="M19.5 27c-2.5-7-2-14 0-19 4 5 6.5 10 8 15z" fill="#c98f5e"/><path d="M44.5 27c2.5-7 2-14 0-19-4 5-6.5 10-8 15z" fill="#c98f5e"/><path d="M32 17c-10 0-17 7-17 16 0 7 4 12 8 16l5 6.500c2 2.5 6 2.5 8 0l5-6.500c4-4 8-9 8-16 0-9-7-16-17-16z" fill="#c8915c"/><path d="M15.3 35c.5 6 4 10.5 7.7 14l3 4c-2-6-3.5-12-3.5-18z" fill="#ecd0a8"/><path d="M48.7 35c-.5 6-4 10.5-7.7 14l-3 4c2-6 3.5-12 3.5-18z" fill="#ecd0a8"/><path d="M32 19.500c-3.5 0-5.5 3-6 7-1.5 4-2.5 9-2 14 .5 6 3.5 12.5 6 15 1 1 3 1 4 0 2.5-2.5 5.5-9 6-15 .5-5-.5-10-2-14-.5-4-2.5-7-6-7z" fill="#3b2e28"/><path d="M29 52.500c-2.5 1-4 3.5-3.8 6.5.2 3 3 4.2 5 2.5 2-1.7 2.8-5.5 2.3-9z" fill="#f2738f"/><path d="M29.5 54.500c-.5 2-.8 4-.5 6" stroke="#d4506e" stroke-width=".9" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="49.5" rx="4.3" ry="3.2" fill="#0d0a09"/><ellipse cx="30.7" cy="48.5" rx="1.3" ry=".7" fill="#6a5a52"/><ellipse cx="24.3" cy="27" rx="2.8" ry="1.5" transform="rotate(-18 24.3 27)" fill="#e2b47e"/><ellipse cx="39.7" cy="27" rx="2.8" ry="1.5" transform="rotate(18 39.7 27)" fill="#e2b47e"/><circle cx="24.2" cy="32.2" r="2.9" fill="#1c120d"/><circle cx="39.8" cy="32.2" r="2.9" fill="#1c120d"/><circle cx="24.2" cy="32.2" r="1.7" fill="#6b3f1d"/><circle cx="39.8" cy="32.2" r="1.7" fill="#6b3f1d"/><circle cx="24.2" cy="32.2" r=".9" fill="#0d0a09"/><circle cx="39.8" cy="32.2" r=".9" fill="#0d0a09"/><circle cx="25.1" cy="31.2" r=".8" fill="#fff"/><circle cx="40.7" cy="31.2" r=".8" fill="#fff"/></g></svg>`;
+// Kaizer, el mismo perrito de KizerPOS (public/kaizer.webp, sacado de la caja).
+const PERRO = `<img src="/kaizer.webp" alt="" width="128" height="128" decoding="async" />`;
 const sugerencias = [
   { es: '¿Cuánto cuesta una página web?', en: 'How much does a website cost?' },
   { es: '¿Qué sistema le conviene a mi negocio?', en: 'Which system fits my business?' },
@@ -275,8 +275,8 @@ const sugerencias = [
   .kai-fab:hover { background: var(--green-btn); color: #fff; }
   .kai-fab[hidden], .kai-panel[hidden], .kai-sug[hidden] { display: none !important; }
   .kai-fab-corto { display: none; }
-  .kai-cara { flex: none; display: grid; place-items: center; overflow: hidden; width: 46px; height: 46px; border-radius: 999px; background: #e6f6ef; }
-  .kai-cara svg { display: block; width: 86%; height: 86%; }
+  .kai-cara { flex: none; display: grid; place-items: center; overflow: hidden; width: 46px; height: 46px; border-radius: 999px; background: #0b1a33; }
+  .kai-cara img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .kai-cara-g { width: 48px; height: 48px; }
   @media (max-width: 520px) {
     .kai-fab { right: 14px; bottom: 16px; height: 56px; padding-right: 18px; }
@@ -291,7 +291,7 @@ const sugerencias = [
     background: var(--green-soft); color: var(--green2); font-size: 13.5px; font-weight: 600; transition: background-color .2s ease, color .2s ease; }
   .kai-wa:hover { background: var(--green-btn); color: #fff; }
   @media (prefers-reduced-motion: no-preference) {
-    .kai-fab:hover .kai-cara svg { animation: kai-ladea .5s ease-in-out; }
+    .kai-fab:hover .kai-cara img { animation: kai-ladea .5s ease-in-out; }
     .kai-panel:not([hidden]) { animation: kai-entra .25s cubic-bezier(.2,.7,.2,1); }
     .kai-puntos i { animation: kai-punto 1s ease-in-out infinite; }
   }
