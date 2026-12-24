@@ -88,7 +88,7 @@ export const productos: Producto[] = [
     tagEn: 'Retail',
     taglineEs: 'El punto de venta que no se cae cuando se va el internet.',
     taglineEn: "The point of sale that doesn't go down when the internet does.",
-    descEs: 'Punto de venta e inventario que funciona sin internet: vendé offline, sincronizá en la nube, cargá stock con una foto (IA) y controlá tu negocio desde el celular.',
+    descEs: 'Punto de venta e inventario que funciona sin internet: sincronizá en la nube, cargá stock con una foto (IA) y controlá tu negocio desde el celular.',
     descEn: 'Point of sale and inventory that works offline: sell without internet, sync to the cloud, load stock with a photo (AI) and run your business from your phone.',
     introEs: [
       'KizerPOS es punto de venta e inventario para tiendas de todo tipo: farmacias, ferreterías, boutiques, perfumerías. Vendés aunque se vaya el internet — todo queda guardado en el equipo y se sincroniza en la nube cuando vuelve la conexión.',
@@ -125,7 +125,7 @@ export const productos: Producto[] = [
     tagEn: 'Restaurants',
     taglineEs: 'El programa que entiende cómo trabaja tu comedor.',
     taglineEn: 'The software that understands how your dining room works.',
-    descEs: 'Punto de venta para restaurantes: comanda a la cocina, cuenta dividida por persona, corte de caja con propinas y factura con ISV y CAI del SAR. Funciona sin internet.',
+    descEs: 'Punto de venta para restaurantes: comanda a la cocina, cuenta dividida, corte de caja con propinas y factura con CAI del SAR. Funciona sin internet.',
     descEn: 'Restaurant POS: tickets to the kitchen, bills split per person, cash close with tips and fiscal invoicing for Honduras and the US. Works offline.',
     introEs: [
       'KizerResto es el punto de venta para restaurantes: la comanda viaja directo a la cocina, la cuenta se divide por persona y el corte de caja cuadra con la gaveta, propinas incluidas.',
@@ -229,7 +229,7 @@ export const productos: Producto[] = [
     tagEn: 'Healthcare',
     taglineEs: 'Software para clínicas de toda especialidad.',
     taglineEn: 'Software for clinics of every specialty.',
-    descEs: 'Pacientes, expedientes, historia clínica por voz, laboratorio, agenda, citas en línea y finanzas en un solo panel. Para clínicas de toda especialidad en Honduras.',
+    descEs: 'Pacientes, expedientes, historia clínica por voz, laboratorio, agenda, citas en línea y finanzas en un solo panel. Para clínicas de toda especialidad.',
     descEn: 'Patients, records, voice clinical history, lab, schedule, online booking and finances in one panel. For clinics of every specialty in Honduras.',
     introEs: [
       'ClínicoSalud junta la clínica en un solo panel: pacientes, expediente, historia clínica dictada por voz, laboratorio, agenda con citas en línea y finanzas.',

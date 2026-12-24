@@ -42,9 +42,9 @@ import IdiomaPorUrl from '@/components/IdiomaPorUrl.astro';
 const en = Astro.url.pathname.startsWith('/en/');
 ---
 <Layout
-  title={en ? 'About Us — History, Founder and Team | Kizercode' : 'Nosotros — Historia, fundador y equipo | Kizercode'}
+  title={en ? 'About Us: History, Founder and Team | Kizercode' : 'Nosotros: historia, fundador y equipo | Kizercode'}
   description={en
-    ? 'Kizercode is a software, AI, marketing and tech repair agency from El Progreso, Yoro, Honduras, with 5+ years building software for banks, US companies and local businesses.'
+    ? 'Software, AI, marketing and tech repair agency from El Progreso, Honduras. 5+ years building software for banks, US companies and local businesses.'
     : 'Agencia de software, IA, marketing y taller en El Progreso, Yoro. Más de 5 años haciendo software para bancos, empresas de EE. UU. y negocios de Honduras.'}
   locale={en ? 'en_US' : undefined}
   forzarLang={en ? 'en' : 'es'}
