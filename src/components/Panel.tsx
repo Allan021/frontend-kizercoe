@@ -5,12 +5,14 @@ import {
   Bell,
   Bot,
   CalendarDays,
+  Copy,
   CreditCard,
   Eye,
   EyeOff,
   FolderKanban,
   Home,
   Layers,
+  Link2,
   Loader2,
   NotebookPen,
   MoreHorizontal,
@@ -65,12 +67,16 @@ import {
   getPanelToken,
   panelDeleteProject,
   panelDeleteTestimonial,
+  panelEnlaces,
+  panelBorrarEnlace,
+  panelCrearEnlace,
   panelLogin,
   panelMe,
   panelProjects,
   panelSaveProject,
   panelSaveTestimonial,
   panelTestimonials,
+  type EnlaceCorto,
   type PanelUser,
 } from '@/lib/api';
 import type { Project, Testimonial } from '@/types';
@@ -163,7 +169,7 @@ function usarTema() {
 
 // ── Escritorio ──
 
-export type Pestana = 'hoy' | 'leads' | 'visitas' | 'taller' | 'servicios' | 'cobros' | 'equipo' | 'asistente' | 'redes' | 'demos' | 'staff' | 'proyectos' | 'testimonios';
+export type Pestana = 'hoy' | 'leads' | 'visitas' | 'taller' | 'servicios' | 'cobros' | 'equipo' | 'asistente' | 'redes' | 'demos' | 'staff' | 'proyectos' | 'testimonios' | 'enlaces';
 
 const SECCIONES: { id: Pestana; etiqueta: string; corta: string; Icono: typeof Home }[] = [
   { id: 'hoy', etiqueta: 'Hoy', corta: 'Hoy', Icono: Home },
@@ -180,13 +186,14 @@ const SECCIONES: { id: Pestana; etiqueta: string; corta: string; Icono: typeof H
 /** En el teléfono caben 4 directos; el resto va en "Más". */
 const INFERIOR: Pestana[] = ['hoy', 'leads', 'taller', 'cobros'];
 const MAS: Pestana[] = ['visitas', 'servicios', 'redes', 'demos', 'equipo', 'asistente'];
-/** Staff, proyectos y testimonios viven dentro de "Equipo y sitio". */
+/** Staff, proyectos, testimonios y enlaces cortos viven dentro de "Equipo y sitio". */
 const EQUIPO: { id: Pestana; etiqueta: string; Icono: typeof Home }[] = [
   { id: 'staff', etiqueta: 'Mi staff', Icono: UserCog },
   { id: 'proyectos', etiqueta: 'Proyectos publicados', Icono: FolderKanban },
   { id: 'testimonios', etiqueta: 'Testimonios', Icono: MessageSquareQuote },
+  { id: 'enlaces', etiqueta: 'Enlaces cortos', Icono: Link2 },
 ];
-const DENTRO_EQUIPO: Pestana[] = ['staff', 'proyectos', 'testimonios'];
+const DENTRO_EQUIPO: Pestana[] = ['staff', 'proyectos', 'testimonios', 'enlaces'];
 
 function Escritorio({ user, onSalir }: { user: PanelUser; onSalir: () => void }) {
   const [pestana, setPestana] = useState<Pestana>('hoy');
@@ -358,7 +365,7 @@ function Escritorio({ user, onSalir }: { user: PanelUser; onSalir: () => void })
           <div hidden={pestana !== 'equipo'} className={pestana === 'equipo' ? 'kzp-vista' : ''}>
             <div className="mb-5">
               <h2 className="kzp-titulo">Equipo y sitio</h2>
-              <p className="kzp-sub">Staff que el bot reconoce, proyectos y testimonios publicados en kizercode.com.</p>
+              <p className="kzp-sub">Staff que el bot reconoce, proyectos y testimonios publicados en kizercode.com, y los enlaces cortos.</p>
             </div>
             <div className="mb-6 flex flex-wrap gap-2" role="tablist" aria-label="Equipo y sitio">
               {EQUIPO.map((t) => (
@@ -371,6 +378,7 @@ function Escritorio({ user, onSalir }: { user: PanelUser; onSalir: () => void })
             <div hidden={subEquipo !== 'staff'}><PanelStaff onConteo={marcar('staff')} enEquipo /></div>
             <div hidden={subEquipo !== 'proyectos'}><Proyectos onConteo={marcar('proyectos')} /></div>
             <div hidden={subEquipo !== 'testimonios'}><Testimonios onConteo={marcar('testimonios')} /></div>
+            <div hidden={subEquipo !== 'enlaces'}><Enlaces onConteo={marcar('enlaces')} /></div>
           </div>
         </main>
       </div>
@@ -531,6 +539,7 @@ function Fila({
   detalle,
   etiquetas,
   imagen,
+  accion,
   onEditar,
   onBorrar,
 }: {
@@ -541,6 +550,8 @@ function Fila({
   etiquetas: React.ReactNode;
   /** URL de imagen (proyectos). undefined = fila sin columna de imagen. */
   imagen?: string | null;
+  /** Lo que dice el botón principal. Sin esto: «Editar». */
+  accion?: React.ReactNode;
   onEditar: () => void;
   onBorrar: () => void;
 }) {
@@ -569,7 +580,7 @@ function Fila({
         </p>
       </div>
       <div className="flex gap-2 text-sm">
-        <Button variant="outline" size="sm" onClick={onEditar}><Pencil /> Editar</Button>
+        <Button variant="outline" size="sm" onClick={onEditar}>{accion ?? <><Pencil /> Editar</>}</Button>
         <AlertDialog>
           <AlertDialogTrigger asChild>
             <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive"><Trash2 /> Borrar</Button>
@@ -1145,6 +1156,102 @@ function Testimonios({ onConteo }: { onConteo: (n: number) => void }) {
                 setEditando({ ...t });
               }}
               onBorrar={() => void borrar(t)}
+            />
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+// ── Enlaces cortos ──
+
+function Enlaces({ onConteo }: { onConteo: (n: number) => void }) {
+  const [lista, setLista] = useState<EnlaceCorto[]>([]);
+  const [deProductos, setDeProductos] = useState({ n: 0, clics: 0 });
+  const [nuevo, setNuevo] = useState<{ url: string; codigo: string; nota: string } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const cargar = () =>
+    panelEnlaces()
+      .then((r) => {
+        setLista(r.enlaces);
+        setDeProductos(r.deProductos);
+      })
+      .catch(() => setLista([]));
+  useEffect(() => {
+    void cargar();
+  }, []);
+  useEffect(() => onConteo(lista.length), [lista.length, onConteo]);
+
+  const copiar = (corto: string) => navigator.clipboard.writeText(corto).then(() => toast.success('Enlace copiado.'), () => toast.error('No se pudo copiar.'));
+
+  async function guardar(e: React.FormEvent) {
+    e.preventDefault();
+    if (!nuevo) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const creado = await panelCrearEnlace({ url: nuevo.url, codigo: nuevo.codigo.trim() || undefined, nota: nuevo.nota.trim() || undefined });
+      setNuevo(null);
+      await cargar();
+      void copiar(creado.corto);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'No se pudo crear');
+    }
+    setBusy(false);
+  }
+
+  const abrir = () => {
+    setError(null);
+    setNuevo({ url: '', codigo: '', nota: '' });
+  };
+
+  return (
+    <section>
+      <Encabezado
+        titulo="Enlaces cortos"
+        texto={`Para afiches, reels y mensajes. Los productos llevan ${deProductos.n} enlace${deProductos.n === 1 ? '' : 's'} propios, con ${deProductos.clics} clic${deProductos.clics === 1 ? '' : 's'}.`}
+        cta="Nuevo enlace"
+        onCrear={abrir}
+      />
+
+      {nuevo && (
+        <form onSubmit={guardar} className="kz-card kz-card-principal mb-8">
+          <BarraFormulario titulo="Nuevo enlace corto" onCerrar={() => setNuevo(null)} />
+          <div className="p-6">
+            <Campo etiqueta="A dónde lleva" ayuda="La dirección completa, con https://">
+              <Input type="url" required placeholder="https://" value={nuevo.url} onChange={(e) => setNuevo({ ...nuevo, url: e.target.value })} />
+            </Campo>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <Campo etiqueta="Nombre corto" ayuda="Opcional: «promo-enero». Vacío, sale un código de 6 letras.">
+                <Input value={nuevo.codigo} maxLength={32} onChange={(e) => setNuevo({ ...nuevo, codigo: e.target.value })} />
+              </Campo>
+              <Campo etiqueta="Para qué es" ayuda="Opcional. Solo lo ves vos.">
+                <Input value={nuevo.nota} maxLength={200} onChange={(e) => setNuevo({ ...nuevo, nota: e.target.value })} />
+              </Campo>
+            </div>
+            {error && <Aviso mensaje={error} />}
+            <Acciones busy={busy} onCancelar={() => setNuevo(null)} />
+          </div>
+        </form>
+      )}
+
+      {lista.length === 0 && !nuevo ? (
+        <Vacio titulo="Sin enlaces todavía" texto="Hacé uno para el próximo afiche o reel y mirá cuánta gente lo abre." cta="Nuevo enlace" onCrear={abrir} />
+      ) : (
+        <ul className="space-y-3">
+          {lista.map((e) => (
+            <Fila
+              key={e.codigo}
+              tituloTexto={`el enlace ${e.codigo}`}
+              titulo={<span className="break-all font-mono text-[14px]">{e.corto.replace(/^https?:\/\//, '')}</span>}
+              detalle={`${e.clics} clic${e.clics === 1 ? '' : 's'} · ${e.nota ? `${e.nota} · ` : ''}${e.destino}`}
+              etiquetas={null}
+              accion={<><Copy /> Copiar</>}
+              onEditar={() => void copiar(e.corto)}
+              onBorrar={() => void panelBorrarEnlace(e.codigo).then(cargar)}
             />
           ))}
         </ul>

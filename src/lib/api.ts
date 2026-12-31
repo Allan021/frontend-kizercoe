@@ -82,6 +82,19 @@ export const panelSaveTestimonial = (t: Partial<Testimonial>) =>
 export const panelDeleteTestimonial = (id: string) =>
   pedir<{ ok: boolean }>(`/v1/panel/testimonials/${id}`, conToken({ method: 'DELETE' }));
 
+// ── Enlaces cortos ──
+
+export type EnlaceCorto = { codigo: string; corto: string; destino: string; nota: string | null; clics: number; ultimoClic: string | null; createdAt: string };
+
+/** Los hechos a mano, y cuántos llevan los productos (KizerPOS pide los de sus fichas). */
+export const panelEnlaces = () => pedir<{ enlaces: EnlaceCorto[]; deProductos: { n: number; clics: number } }>('/v1/panel/enlaces', conToken());
+
+export const panelCrearEnlace = (e: { url: string; codigo?: string; nota?: string }) =>
+  pedir<EnlaceCorto>('/v1/panel/enlaces', conToken({ method: 'POST', body: JSON.stringify(e) }));
+
+export const panelBorrarEnlace = (codigo: string) =>
+  pedir<{ ok: boolean }>(`/v1/panel/enlaces/${encodeURIComponent(codigo)}`, conToken({ method: 'DELETE' }));
+
 // ── CRM ──
 
 export type LeadEstado = 'new' | 'contacted' | 'converted' | 'closed';
